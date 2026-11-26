@@ -6,7 +6,7 @@ ORG:GREYPE FRANCE
 X-ABShowAs:COMPANY
 item1.TEL;TYPE=WORK,VOICE,PREF:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 NOTE:Standard : du lundi au vendredi\, 08h00-12h00 et 13h30-16h30.
 END:VCARD
 BEGIN:VCARD
@@ -18,7 +18,7 @@ TITLE:Directeur & Commercial
 TEL;TYPE=CELL,VOICE,PREF:+33609472844
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
@@ -29,7 +29,7 @@ TITLE:Directeur & Commercial
 TEL;TYPE=CELL,VOICE,PREF:+33609472906
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/tristan-margalet-
  019255100/
 END:VCARD
@@ -42,7 +42,7 @@ TITLE:Responsable d'Entrepôt
 TEL;TYPE=CELL,VOICE,PREF:+33646343616
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
@@ -53,7 +53,7 @@ TITLE:Responsable Qualité
 TEL;TYPE=CELL,VOICE,PREF:+33616380012
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/maeva-dijoux-3244
  a294/
 END:VCARD
@@ -66,7 +66,7 @@ TITLE:Commercial
 TEL;TYPE=CELL,VOICE,PREF:+33652687230
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/sebastien-nietche
  /
 END:VCARD
@@ -79,7 +79,7 @@ TITLE:Commercial
 TEL;TYPE=CELL,VOICE,PREF:+33781699608
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/matthias-verne-6b
  534721b/
 END:VCARD
@@ -92,7 +92,7 @@ TITLE:Commercial
 TEL;TYPE=CELL,VOICE,PREF:+33628316922
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/fr%C3%A9d%C3%A9ri
  c-cayuela-a41682132/
 END:VCARD
@@ -105,7 +105,7 @@ TITLE:Assistante commerciale
 TEL;TYPE=CELL,VOICE,PREF:+33621915522
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/elodie-diaz-b2072
  4247/
 END:VCARD
@@ -117,7 +117,7 @@ ORG:GREYPE FRANCE
 TITLE:Assistante commerciale
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/vanessa-saint-den
  is/
 END:VCARD
@@ -130,7 +130,7 @@ TITLE:Commercial
 TEL;TYPE=CELL,VOICE,PREF:+33628229957
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 END:VCARD
 BEGIN:VCARD
 VERSION:3.0
@@ -141,5 +141,5 @@ TITLE:Commercial
 TEL;TYPE=CELL,VOICE,PREF:+33776039958
 item1.TEL;TYPE=WORK,VOICE:+33468819725
 item1.X-ABLabel:Standard (fixe)
-URL:https://adorex5278.github.io/annuaire-greype/index.html
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
 END:VCARD

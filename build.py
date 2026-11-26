@@ -31,7 +31,7 @@ ORG = "GREYPE FRANCE"
 STANDARD = "+33468819725"
 STANDARD_SLUG = "greype-france-standard"
 HOURS = "Standard : du lundi au vendredi, 08h00-12h00 et 13h30-16h30."
-SITE = "https://adorex5278.github.io/annuaire-greype/index.html"
+SITE = "https://greypefrance-dot.github.io/annuaire-greype/index.html"
 
 
 def initials(name):

@@ -3,7 +3,7 @@
 Annuaire public de l'équipe GREYPE FRANCE + page de coordonnées bancaires.
 Site statique servi par GitHub Pages depuis la branche `main`, dossier racine.
 
-- Production : https://adorex5278.github.io/annuaire-greype/index.html
+- Production : https://greypefrance-dot.github.io/annuaire-greype/index.html
 - Pas de build CI, pas de dépendances, pas de framework. Du HTML/CSS/JS à la main
   plus un script Python de génération.
 
