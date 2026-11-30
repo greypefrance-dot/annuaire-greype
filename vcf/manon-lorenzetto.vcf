@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:LORENZETTO;Manon;;;
+FN:Manon LORENZETTO
+ORG:GREYPE FRANCE
+TITLE:Commerciale
+TEL;TYPE=CELL,VOICE,PREF:+33615742905
+item1.TEL;TYPE=WORK,VOICE:+33468819725
+item1.X-ABLabel:Standard (fixe)
+URL:https://greypefrance-dot.github.io/annuaire-greype/index.html
+END:VCARD

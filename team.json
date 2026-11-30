@@ -95,5 +95,13 @@
     "display": "+33 7 76 03 99 58",
     "whatsapp": true,
     "sms": true
+  },
+  {
+    "name": "Manon LORENZETTO",
+    "role": "Commerciale",
+    "phone": "33615742905",
+    "display": "+33 6 15 74 29 05",
+    "whatsapp": true,
+    "sms": true
   }
 ]
