@@ -477,9 +477,10 @@ h2 {
 .compte { background: #BE1622; color: #fff; padding: 0.45rem 0.9rem; border-radius: 99px; font-weight: 600; font-size: 0.85rem; }
 .cadre-rangee { position: relative; margin: 0 -3rem; }
 .cadre-rangee > :first-child:not(.rangee) { padding: 0 3rem; }
-.rangee { display: flex; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; padding: 2.2rem 3.5rem; justify-content: safe center; scroll-snap-type: x proximity; scroll-padding: 0 3.5rem; scrollbar-width: none; }
+.rangee { display: flex; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; padding: 2.2rem 3.5rem; justify-content: safe center; scroll-padding: 0 3.5rem; scrollbar-width: none; }
+.cadre-rangee > :not(.rangee) > .copie { display: none; }
 .rangee::-webkit-scrollbar { display: none; }
-.rangee .card { flex: 0 0 270px; scroll-snap-align: start; position: relative; transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.35s; }
+.rangee .card { flex: 0 0 270px; position: relative; transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.35s; }
 @media (hover: hover) {
   .rangee .card:hover, .rangee .card:focus-within { transform: scale(1.12); z-index: 3; box-shadow: 0 18px 45px rgba(0,0,0,0.45); }
   .rangee .card:hover ~ .card { transform: translateX(16px); }
@@ -505,7 +506,7 @@ h2 {
 .points button { border: none; background: none; padding: 9px 5px; cursor: pointer; } .points span { display: block; height: 10px; border-radius: 99px; }
 .tout-voir { border: none; border-radius: 99px; padding: 0.6rem 1.2rem; background: #fff; color: #BE1622; font: 600 0.9rem "Segoe UI", sans-serif; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
 @media (max-width: 600px) { .cadre-rangee { margin: 0 -1rem; } .cadre-rangee > :first-child:not(.rangee) { padding: 0 1rem; } .rangee { padding: 1.2rem 2.2rem; scroll-padding: 0 2.2rem; } .rangee .card { flex-basis: 78%; } .fiches-grid.rangee .card { flex-basis: 62%; } .fl { width: 38px; height: 64px; font-size: 1.8rem; } }
-@media print { .rangee { display: grid; overflow: visible; padding: 0; } .cmd-rangee { display: none; } .cadre-rangee { margin: 0; } .card { opacity: 1 !important; } }
+@media print { .copie { display: none !important; } .rangee { display: grid; overflow: visible; padding: 0; } .cmd-rangee { display: none; } .cadre-rangee { margin: 0; } .card { opacity: 1 !important; } }
 .btn-video { position: fixed; left: 14px; bottom: 14px; z-index: 6; width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; cursor: pointer; }
 .avatar { transition: transform 0.4s; } .card:hover .avatar { transform: scale(1.12) rotate(-6deg); }
 @media (max-width: 600px) { .menu-liste.deux { grid-template-columns: 1fr; } }
@@ -916,6 +917,6 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelect
 <script src="assets/vendor/react.production.min.js"></script>
 <script src="assets/vendor/react-dom.production.min.js"></script>
 <script src="assets/vendor/framer-motion.js"></script>
-<script src="assets/annuaire.js?v=6"></script>
+<script src="assets/annuaire.js?v=7"></script>
 </body>
 </html>

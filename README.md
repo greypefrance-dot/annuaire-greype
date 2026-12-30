@@ -117,6 +117,10 @@ Ajouter une langue : le lien dans `.top-links`, puis `LANGUES` dans
 `annuaire.js` et le drapeau dans `assets/drapeaux/` (paquet flag-icons).
 Après modification de `annuaire.js`, augmenter le `?v=` dans `index.html`.
 
+Les rangées tournent sans fin : `creerRangee` déplace la première carte à la fin
+(aucune copie pour l'équipe ; les fiches, simples liens, sont répétées avec la
+classe `copie` pour remplir les grands écrans). Vitesse : `dt * 0.035` (px/ms).
+
 La vidéo est lue sur l'hébergement Framer du site officiel
 (`framerusercontent.com`, autorisé dans `media-src`) : si elle y est remplacée,
 mettre à jour son adresse. `assets/fond.jpg` est l'image d'attente.

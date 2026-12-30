@@ -5,6 +5,7 @@
   var h = React.createElement, useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
   var motion = Motion.motion, AnimatePresence = Motion.AnimatePresence;
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pause = false; // bouton en bas à gauche : vidéo et rangées
   var ressort = { type: "spring", stiffness: 380, damping: 28 };
 
   /* --- Menus : lus dans les liens HTML existants, une seule source --- */
@@ -93,71 +94,131 @@
 
   /* --- Rangée défilante de l'équipe (style Netflix) --- */
   function creerRangee(rang, cartes, nom) {
+  /* Boucle sans fin : on fait tourner l'ordre des cartes (la première passe à la fin), sans copie pour l'équipe.
+     dec = décalage virtuel en pixels, sans limite ; r = nombre de cartes déjà passées ; scrollLeft = dec - r * w */
+  var N = cartes.length, liens = cartes.every(function (c) { return c.tagName === "A"; });
+  var w = 0, max = 0, parPage = 1, dec = 0, r = 0, V = [], boucle = false, grille = false, pose = 0;
+  var anim = null, reste = null, survol = false, tactile = 0, visible = false, avant = 0, surPage = function () {};
+
+  // Rangées courtes (simples liens) : cartes répétées pour couvrir les grands écrans
+  if (liens) {
+    var large = Math.max(screen.width, innerWidth, 1920), besoin = Math.ceil(large / 230) + 3;
+    for (var k = 0; rang.children.length < besoin; k++) {
+      cartes.forEach(function (c) {
+        var d = c.cloneNode(true); d.classList.add("copie"); d.setAttribute("aria-hidden", "true"); d.tabIndex = -1; rang.appendChild(d);
+      });
+    }
+  }
+  var toutes = [].slice.call(rang.children);
+
+  function ecrire(x) { rang.scrollLeft = x; pose = rang.scrollLeft; }
+  function mesurer() {
+    toutes.forEach(function (c) { rang.appendChild(c); });
+    V = toutes.filter(function (c) { return c.style.display !== "none"; }); r = 0;
+    w = V.length > 1 ? V[1].offsetLeft - V[0].offsetLeft : rang.clientWidth;
+    max = rang.scrollWidth - rang.clientWidth;
+    parPage = Math.max(1, Math.floor((rang.clientWidth - 60) / w));
+    boucle = !grille && w > 0 && max >= 2 * w;
+  }
+  function nbVues() { return liens ? N : V.length; }
+  function page() {
+    var n = nbVues(), i = Math.round(dec / w);
+    return boucle ? Math.floor((((i % n) + n) % n) / parPage) : dec >= max - 8 ? pages() - 1 : Math.round(i / parPage);
+  }
+  function pages() { return grille || max < 10 ? 1 : boucle ? Math.ceil(nbVues() / parPage) : Math.ceil(max / (parPage * w) - 0.05) + 1; }
+  function clavier() { return rang.querySelector(":focus-visible"); }
+  function poser() {
+    if (!boucle) { dec = Math.max(0, Math.min(max, dec)); ecrire(dec); surPage(); return; }
+    if (!clavier()) {
+      var but = Math.round((dec - max / 2) / w);
+      while (r < but) { V.push(V.shift()); rang.appendChild(V[V.length - 1]); r++; }
+      while (r > but) { V.unshift(V.pop()); rang.insertBefore(V[0], rang.firstChild); r--; }
+    }
+    ecrire(dec - r * w); surPage();
+  }
+  function arreter() { if (anim) { anim.stop(); anim = null; } reste = null; }
+  function vers(but) {
+    if (!boucle) but = Math.max(0, Math.min(max, but));
+    arreter();
+    if (calme) { dec = but; poser(); return; }
+    reste = but;
+    anim = Motion.animate(dec, but, { duration: 0.7, ease: [0.22, 0.8, 0.2, 1], onUpdate: function (v) { dec = v; poser(); },
+      onComplete: function () { anim = null; reste = null; } });
+  }
+  function avancer(sens) {
+    var depart = reste === null ? dec : reste, i = sens > 0 ? Math.floor(depart / w + 0.05) : Math.ceil(depart / w - 0.05);
+    if (!boucle && sens > 0 && depart >= max - 8) return vers(0);
+    vers((i + sens * parPage) * w);
+  }
+  function allerPage(p) {
+    var n = nbVues(), i = Math.round(dec / w), cible = p * parPage;
+    vers((boucle ? i + (((cible - i) % n) + n) % n : cible) * w);
+  }
+  function refaire() { arreter(); dec = 0; mesurer(); poser(); }
+
+  // Geste de l'utilisateur (doigt, pavé tactile) : on suit, puis on réorganise les cartes une fois le geste fini
+  var fin;
+  rang.addEventListener("scroll", function () {
+    if (grille || Math.abs(rang.scrollLeft - pose) < 2) return;
+    arreter(); dec = rang.scrollLeft + r * w; pose = rang.scrollLeft; tactile = performance.now() + 2500; surPage();
+    clearTimeout(fin); fin = setTimeout(poser, 160);
+  }, { passive: true });
+  rang.addEventListener("touchstart", function () { arreter(); tactile = Infinity; clearTimeout(fin); }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (e) {
+    rang.addEventListener(e, function () { tactile = performance.now() + 2500; clearTimeout(fin); fin = setTimeout(poser, 160); }, { passive: true });
+  });
+  rang.addEventListener("annuaire:filtre", refaire);
+  var largeur = innerWidth;
+  addEventListener("resize", function () { if (innerWidth !== largeur) { largeur = innerWidth; refaire(); } });
+
+  // Avance lente et continue ; en pause au survol, au clavier, au doigt, hors écran ou avec le bouton pause
+  function tic(t) {
+    var dt = Math.min(50, t - avant); avant = t;
+    if (visible) requestAnimationFrame(tic);
+    if (calme || pause || !boucle || survol || reste !== null || t < tactile || clavier()) return;
+    dec += dt * 0.035; poser();
+  }
+  new IntersectionObserver(function (e) {
+    var v = e[e.length - 1].isIntersecting;
+    if (v && !visible) { visible = true; avant = performance.now(); requestAnimationFrame(tic); }
+    visible = v;
+  }).observe(rang);
+
   function Defilement() {
-    var s = useState({ page: 0, pages: 1 }), tout = useState(false);
-    var glisse = useRef(null), enCours = useRef(false);
-    function mesurer() {
-      if (enCours.current) return; // pendant un glissement, la page visée est déjà affichée
-      var l = rang.clientWidth, max = rang.scrollWidth - l;
-      var pages = max < 10 ? 1 : Math.ceil(max / pas() - 0.05) + 1;
-      s[1]({ pages: pages, page: max < 10 ? 0 : rang.scrollLeft >= max - 8 ? pages - 1 : Math.min(pages - 2, Math.round(rang.scrollLeft / pas())) });
-    }
-    // un « écran » = le nombre de cartes entières visibles
-    function pas() {
-      var c = cartes.filter(function (x) { return x.style.display !== "none"; });
-      if (c.length < 2) return rang.clientWidth;
-      var w = c[1].offsetLeft - c[0].offsetLeft;
-      return Math.max(1, Math.floor((rang.clientWidth - 60) / w)) * w;
-    }
-    function fini() { enCours.current = false; rang.style.scrollSnapType = ""; mesurer(); }
-    function aller(p) {
-      var but = Math.min(p * pas(), rang.scrollWidth - rang.clientWidth);
-      if (glisse.current) glisse.current.stop();
-      if (calme) { rang.scrollLeft = but; return; }
-      enCours.current = true; s[1](function (v) { return { pages: v.pages, page: p }; });
-      rang.style.scrollSnapType = "none"; // sinon l'aimantation freine l'animation
-      glisse.current = Motion.animate(rang.scrollLeft, but, { duration: 0.7, ease: [0.22, 0.8, 0.2, 1],
-        onUpdate: function (v) { rang.scrollLeft = v; }, onComplete: fini });
-    }
-    useEffect(function () { // un geste de l'utilisateur reprend la main
-      function stop() { if (enCours.current) { glisse.current.stop(); fini(); } }
-      rang.addEventListener("wheel", stop, { passive: true }); rang.addEventListener("touchstart", stop, { passive: true });
-      return function () { rang.removeEventListener("wheel", stop); rang.removeEventListener("touchstart", stop); };
+    var s = useState({ page: 0, pages: 1, boucle: false }), tout = useState(false);
+    useEffect(function () {
+      surPage = function () {
+        var p = page(), n = pages();
+        s[1](function (a) { return a.page === p && a.pages === n && a.boucle === boucle ? a : { page: p, pages: n, boucle: boucle }; });
+      };
+      surPage();
     }, []);
     useEffect(function () {
-      var attente;
-      function suivre() { cancelAnimationFrame(attente); attente = requestAnimationFrame(mesurer); }
-      function filtre() { if (glisse.current) glisse.current.stop(); enCours.current = false; rang.style.scrollSnapType = ""; rang.scrollLeft = 0; suivre(); }
-      rang.addEventListener("scroll", suivre, { passive: true });
-      addEventListener("resize", suivre); rang.addEventListener("annuaire:filtre", filtre);
-      mesurer();
-      return function () { rang.removeEventListener("scroll", suivre); removeEventListener("resize", suivre); rang.removeEventListener("annuaire:filtre", filtre); };
-    }, []);
-    useEffect(function () {
-      rang.classList.toggle("rangee", !tout[0]); rang.dispatchEvent(new Event("annuaire:filtre"));
-      if (!calme) cartes.forEach(function (c, i) {
-        if (c.style.display !== "none" && c.style.opacity !== "0") Motion.animate(c, { opacity: [0, 1], x: [tout[0] ? 0 : 70, 0] }, { duration: 0.45, delay: Math.min(i, 8) * 0.05 }).then(function () { c.style.transform = ""; });
+      grille = tout[0]; rang.classList.toggle("rangee", !grille); refaire();
+      if (grille && !calme) cartes.forEach(function (c, i) {
+        if (c.style.display !== "none" && c.style.opacity !== "0") Motion.animate(c, { opacity: [0, 1] }, { duration: 0.45, delay: Math.min(i, 8) * 0.05 });
       });
     }, [tout[0]]);
-    var p = s[0].page, n = s[0].pages, actif = !tout[0] && n > 1;
+    var p = s[0].page, n = s[0].pages, actif = !tout[0] && n > 1, bout = !s[0].boucle && p === n - 1;
     function fleche(sens) {
       return h(motion.button, { key: sens, type: "button", className: "fl " + (sens < 0 ? "g" : "d"), whileHover: { scale: 1.15 }, whileTap: { scale: 0.9 },
         initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 },
-        "aria-label": nom + (sens < 0 ? " : précédent" : p === n - 1 ? " : revenir au début" : " : suivant"),
-        onClick: function () { aller(sens > 0 && p === n - 1 ? 0 : p + sens); } }, sens < 0 ? "‹" : p === n - 1 ? "↺" : "›");
+        "aria-label": nom + (sens < 0 ? " : précédent" : bout ? " : revenir au début" : " : suivant"),
+        onClick: function () { avancer(sens); } }, sens < 0 ? "‹" : bout ? "↺" : "›");
     }
     return h(React.Fragment, null,
-      h(AnimatePresence, null, actif && p > 0 && fleche(-1), actif && fleche(1)),
+      h(AnimatePresence, null, actif && (s[0].boucle || p > 0) && fleche(-1), actif && fleche(1)),
       h("div", { className: "pied-rangee" },
         actif && h("div", { className: "points" }, Array.from({ length: n }, function (_, i) {
-          return h("button", { key: i, type: "button", "aria-label": nom + ", page " + (i + 1) + " sur " + n, "aria-current": i === p, onClick: function () { aller(i); } },
+          return h("button", { key: i, type: "button", "aria-label": nom + ", page " + (i + 1) + " sur " + n, "aria-current": i === p, onClick: function () { allerPage(i); } },
             h(motion.span, { animate: { width: i === p ? 26 : 10, backgroundColor: i === p ? "#BE1622" : "#ffffff" } }));
         })),
         h(motion.button, { type: "button", className: "tout-voir", whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 }, onClick: function () { tout[1](!tout[0]); } }, tout[0] ? "↔ Vue défilante" : "▦ Tout voir")));
   }
-
   var cadre = document.createElement("div"); cadre.className = "cadre-rangee";
   rang.insertAdjacentElement("beforebegin", cadre); cadre.appendChild(rang); rang.classList.add("rangee");
+  cadre.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") survol = true; });
+  cadre.addEventListener("pointerleave", function () { survol = false; });
   monter(apres(rang, "cmd-rangee"), Defilement);
   }
 
@@ -184,8 +245,8 @@
   function BoutonVideo() {
     var j = useState(!calme);
     return h(motion.button, { type: "button", className: "btn-video", whileHover: { scale: 1.1 }, whileTap: { scale: 0.9 },
-      "aria-label": j[0] ? "Mettre la vidéo de fond en pause" : "Lancer la vidéo de fond", title: j[0] ? "Pause de la vidéo" : "Lancer la vidéo",
-      onClick: function () { j[0] ? video.pause() : video.play(); j[1](!j[0]); } }, j[0] ? "❚❚" : "▶");
+      "aria-label": j[0] ? "Mettre la vidéo et le défilement en pause" : "Relancer la vidéo et le défilement", title: j[0] ? "Pause" : "Relancer",
+      onClick: function () { pause = j[0]; j[0] ? video.pause() : video.play(); j[1](!j[0]); } }, j[0] ? "❚❚" : "▶");
   }
 
   function monter(el, comp) {
