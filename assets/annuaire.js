@@ -1,4 +1,4 @@
-/* Annuaire GREYPE : modules React + Framer Motion (version de test).
+/* Annuaire GREYPE : modules React + Framer Motion.
    Si ce script ne se charge pas, la page HTML d'origine reste complète et utilisable. */
 (function () {
   if (!window.React || !window.ReactDOM || !window.Motion) return;

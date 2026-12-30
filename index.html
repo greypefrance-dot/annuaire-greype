@@ -25,7 +25,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://www.google.com https://*.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src https://framerusercontent.com; img-src 'self' https://www.google.com https://*.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
 
 <title>Annuaire GREYPE France — Notre Équipe</title>
 <meta name="description" content="Annuaire de l'équipe GREYPE France : contacts commerciaux et logistiques, standard, coordonnées multilingues et informations bancaires.">
@@ -456,10 +456,75 @@ h2 {
   .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
   .card:hover { transform: none; }
 }
+
+/* Vidéo en arrière-plan, menus et rangées défilantes (assets/annuaire.js) */
+.entete { position: relative; z-index: 5; }
+.top-links, .barre-menus { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.top-btn { display: inline-block; }
+.menu { position: relative; }
+.menu-btn { border: none; cursor: pointer; font-family: inherit; }
+.fleche { display: inline-block; margin-left: 0.5rem; }
+.menu-liste { position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 0; z-index: 20; background: #fff; border-radius: 12px; padding: 0.5rem; box-shadow: 0 14px 40px rgba(0,0,0,0.28); display: grid; gap: 2px; width: max-content; max-width: 88vw; }
+.menu-liste.deux { grid-template-columns: 1fr 1fr; }
+.menu-liste a { padding: 0.6rem 1rem; border-radius: 8px; color: #333; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+.menu-liste a:hover, .menu-liste a:focus-visible { background: #BE1622; color: #fff; }
+.etat { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem; border-radius: 99px; font-weight: 600; font-size: 0.9rem; }
+.etat.ok { background: #dcfce7; color: #166534; } .etat.non { background: #f3f4f6; color: #555; }
+.point { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.recherche { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+.recherche input { width: min(420px, 100%); box-sizing: border-box; padding: 0.8rem 1.1rem; border: 2px solid transparent; border-radius: 99px; font: inherit; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.recherche input:focus { outline: none; border-color: #BE1622; }
+.compte { background: #BE1622; color: #fff; padding: 0.45rem 0.9rem; border-radius: 99px; font-weight: 600; font-size: 0.85rem; }
+.cadre-rangee { position: relative; margin: 0 -3rem; }
+.cadre-rangee > :first-child:not(.rangee) { padding: 0 3rem; }
+.rangee { display: flex; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; padding: 2.2rem 3.5rem; justify-content: safe center; scroll-snap-type: x proximity; scroll-padding: 0 3.5rem; scrollbar-width: none; }
+.rangee::-webkit-scrollbar { display: none; }
+.rangee .card { flex: 0 0 270px; scroll-snap-align: start; position: relative; transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.35s; }
+@media (hover: hover) {
+  .rangee .card:hover, .rangee .card:focus-within { transform: scale(1.12); z-index: 3; box-shadow: 0 18px 45px rgba(0,0,0,0.45); }
+  .rangee .card:hover ~ .card { transform: translateX(16px); }
+  .rangee .card:has(~ .card:hover) { transform: translateX(-16px); }
+}
+.fiches-section.defile { max-width: none; background: none; box-shadow: none; padding: 0; margin: 1.5rem 0 0; }
+.fiches-section.defile h3 { width: fit-content; max-width: 90%; box-sizing: border-box; margin: 0 auto; padding: 0.7rem 1.6rem; background: #fff; border-radius: 99px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.fiches-grid:not(.rangee) { margin-top: 1.5rem; }
+.fiche-soc { display: block; text-decoration: none; text-align: center; padding-bottom: 1.1rem; }
+.fiche-soc img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid #eee; }
+.fiche-soc strong { display: block; margin-top: 0.9rem; color: #BE1622; font-weight: 600; }
+.fiche-soc span { color: #666; font-size: 0.9rem; }
+.fiches-grid .fiche-btn.card { background: #fff; border-radius: 1rem; padding: 1.6rem 1rem; font-size: 0.95rem; gap: 0.9rem; }
+.fiche-btn.card img { height: 48px; }
+.fiches-grid.rangee .card { flex-basis: 220px; box-sizing: border-box; }
+.fiches-section .fl { top: calc(50% - 72px); }
+.card:focus-visible { outline: 3px solid #BE1622; outline-offset: 3px; }
+.fl { position: absolute; top: calc(50% - 60px); z-index: 4; width: 52px; height: 84px; border: none; border-radius: 10px; background: rgba(0,0,0,0.6); color: #fff; font-size: 2.4rem; line-height: 1; cursor: pointer; }
+.fl:hover { background: #BE1622; } .fl.g { left: 6px; } .fl.d { right: 6px; }
+.fl:focus-visible, .points button:focus-visible, .tout-voir:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pied-rangee { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: center; margin: 0.4rem 0 1.5rem; }
+.points { display: flex; background: rgba(0,0,0,0.45); border-radius: 99px; padding: 2px 8px; }
+.points button { border: none; background: none; padding: 9px 5px; cursor: pointer; } .points span { display: block; height: 10px; border-radius: 99px; }
+.tout-voir { border: none; border-radius: 99px; padding: 0.6rem 1.2rem; background: #fff; color: #BE1622; font: 600 0.9rem "Segoe UI", sans-serif; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+@media (max-width: 600px) { .cadre-rangee { margin: 0 -1rem; } .cadre-rangee > :first-child:not(.rangee) { padding: 0 1rem; } .rangee { padding: 1.2rem 2.2rem; scroll-padding: 0 2.2rem; } .rangee .card { flex-basis: 78%; } .fiches-grid.rangee .card { flex-basis: 62%; } .fl { width: 38px; height: 64px; font-size: 1.8rem; } }
+@media print { .rangee { display: grid; overflow: visible; padding: 0; } .cmd-rangee { display: none; } .cadre-rangee { margin: 0; } .card { opacity: 1 !important; } }
+.btn-video { position: fixed; left: 14px; bottom: 14px; z-index: 6; width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; cursor: pointer; }
+.avatar { transition: transform 0.4s; } .card:hover .avatar { transform: scale(1.12) rotate(-6deg); }
+@media (max-width: 600px) { .menu-liste.deux { grid-template-columns: 1fr; } }
+@media print { .recherche-zone, .btn-video, .etat-zone { display: none; } }
+body { background: #26351f; }
+.fond-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none; }
+.voile { position: fixed; inset: 0; background: rgba(255,255,255,0.18); z-index: -1; pointer-events: none; }
+.entete { background: #fff; border-radius: 1rem; padding: 1.5rem 1.5rem 0.5rem; margin: 0 auto 2rem; max-width: 1100px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+.tools { background: rgba(255,255,255,0.90); border-radius: 1rem; padding: 0.8rem 1.2rem; width: fit-content; max-width: 100%; box-sizing: border-box; margin-left: auto; margin-right: auto; }
+.entete .logo { mix-blend-mode: multiply; }
+@media (max-width: 600px) { body { padding: 1rem; } }
+@media print { .fond-video, .voile { display: none; } body { background: #fff; } }
 </style>
 </head>
 
 <body>
+<video class="fond-video" src="https://framerusercontent.com/assets/b99utOALPu8M0grezRWDclKcqs.mp4" poster="assets/fond.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+<div class="voile" aria-hidden="true"></div>
+<div class="entete">
 
 <img class="logo" src="assets/logo.gif" alt="GREYPE France" width="600" height="133"
      data-fallbacks="assets/logo.jpg,assets/logo-fallback.svg" onerror="fallbackImg(this)">
@@ -485,6 +550,7 @@ h2 {
 <p style="text-align:center;color:#555;margin-bottom:2rem;">
   Des professionnels dévoués à votre service
 </p>
+</div>
 
 <div class="standard-section">
   <div style="font-size: 60px; margin: 0 auto 1.5rem;" aria-hidden="true">☎️</div>
@@ -844,5 +910,12 @@ h2 {
   </div>
 </div>
 
+<script>
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".fond-video").pause();
+</script>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/vendor/framer-motion.js"></script>
+<script src="assets/annuaire.js?v=5"></script>
 </body>
 </html>

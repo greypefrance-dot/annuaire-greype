@@ -107,6 +107,20 @@ Ce n'est pas un doublon à corriger. `build.py` le détecte et produit une seule
 entrée `TEL` de type `WORK` dans sa vCard, au lieu de dupliquer le numéro en
 mobile + fixe.
 
+### 9. Vidéo de fond, menus et rangées défilantes (`assets/annuaire.js`)
+
+React 18 et Framer Motion 11 sont copiés dans `assets/vendor/` (pas de CDN, pas
+de compilation). `annuaire.js` lit le HTML existant (liens `.top-btn`, cartes
+`#team`, `.fiches-section`) : on continue donc à modifier `index.html` et
+`team.json` comme avant. Sans JavaScript, la page HTML reste complète.
+Ajouter une langue : le lien dans `.top-links`, puis `LANGUES` dans
+`annuaire.js` et le drapeau dans `assets/drapeaux/` (paquet flag-icons).
+Après modification de `annuaire.js`, augmenter le `?v=` dans `index.html`.
+
+La vidéo est lue sur l'hébergement Framer du site officiel
+(`framerusercontent.com`, autorisé dans `media-src`) : si elle y est remplacée,
+mettre à jour son adresse. `assets/fond.jpg` est l'image d'attente.
+
 ---
 
 ## Structure
