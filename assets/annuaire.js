@@ -43,7 +43,7 @@
     return h(motion.nav, { className: "barre-menus", "aria-label": "Documents GREYPE", initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.15 } },
       autres.map(function (l) { return h(motion.a, Object.assign({ key: l.href, className: "top-btn", whileHover: { scale: 1.05 }, whileTap: { scale: 0.96 } }, attrs(l)), l.texte); }),
       h(Menu, { id: "f", titre: "📄 Fiche société (" + fiches.length + " langues)", liens: fiches, colonnes: true, ouvert: o[0], basculer: o[1] }),
-      h(Menu, { id: "b", titre: "🏦 Banque et RIB", liens: banque, ouvert: o[0], basculer: o[1] }));
+      h(Menu, { id: "b", titre: "🏦 Banque et RIB / Bank details", liens: banque, ouvert: o[0], basculer: o[1] }));
   }
 
   /* --- Standard ouvert / fermé, à l'heure de Paris --- */
