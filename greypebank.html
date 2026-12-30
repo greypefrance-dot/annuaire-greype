@@ -22,7 +22,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
 
-<title>Coordonnées bancaires — GREYPE FRANCE</title>
+<title>Coordonnées bancaires / Bank details — GREYPE FRANCE</title>
 <meta name="description" content="Coordonnées bancaires de GREYPE FRANCE.">
 <meta name="theme-color" content="#BE1622">
 
@@ -259,7 +259,7 @@ button:focus-visible {
 <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
 <div class="rib-container">
-    <h2>Coordonnées Bancaires de :</h2>
+    <h2>Coordonnées bancaires / <span lang="en">Bank details</span></h2>
     <h3>GREYPE FRANCE</h3>
 
     <div class="banks-wrapper">
@@ -267,21 +267,21 @@ button:focus-visible {
             <h4>Banque Populaire du Sud</h4>
 
             <div class="info-group">
-                <p id="lbl-bp-banque">Banque</p>
+                <p id="lbl-bp-banque">Banque / <span lang="en">Bank</span></p>
                 <span class="data-text" id="bp-banque">BPS PERPIGNAN ENTREPRISE-00070</span>
-                <button type="button" onclick="copyFrom('bp-banque')" aria-label="Copier l'intitulé de la banque, Banque Populaire du Sud">Copier</button>
+                <button type="button" onclick="copyFrom('bp-banque')" aria-label="Copier / Copy : l'intitulé de la banque, Banque Populaire du Sud">Copier / <span lang="en">Copy</span></button>
             </div>
 
             <div class="info-group">
                 <p>IBAN</p>
                 <span class="data-text iban" id="bp-iban">FR76 1660 7000 2828 1210 8151 573</span>
-                <button type="button" onclick="copyFrom('bp-iban')" aria-label="Copier l'IBAN Banque Populaire du Sud">Copier</button>
+                <button type="button" onclick="copyFrom('bp-iban')" aria-label="Copier / Copy : l'IBAN Banque Populaire du Sud">Copier / <span lang="en">Copy</span></button>
             </div>
 
             <div class="info-group">
                 <p>BIC</p>
                 <span class="data-text" id="bp-bic">CCBPFRPPPPG</span>
-                <button type="button" onclick="copyFrom('bp-bic')" aria-label="Copier le BIC Banque Populaire du Sud">Copier</button>
+                <button type="button" onclick="copyFrom('bp-bic')" aria-label="Copier / Copy : le BIC Banque Populaire du Sud">Copier / <span lang="en">Copy</span></button>
             </div>
         </div>
 
@@ -289,46 +289,46 @@ button:focus-visible {
             <h4>CRÉDIT AGRICOLE</h4>
 
             <div class="info-group">
-                <p>Domiciliation</p>
+                <p>Domiciliation / <span lang="en">Branch</span></p>
                 <span class="data-text" id="ca-dom">CGC ENT PO</span>
-                <button type="button" onclick="copyFrom('ca-dom')" aria-label="Copier la domiciliation Crédit Agricole">Copier</button>
+                <button type="button" onclick="copyFrom('ca-dom')" aria-label="Copier / Copy : la domiciliation Crédit Agricole">Copier / <span lang="en">Copy</span></button>
             </div>
 
             <div class="info-group">
                 <p>IBAN</p>
                 <span class="data-text iban" id="ca-iban">FR76 1710 6011 6730 0262 5093 132</span>
-                <button type="button" onclick="copyFrom('ca-iban')" aria-label="Copier l'IBAN Crédit Agricole">Copier</button>
+                <button type="button" onclick="copyFrom('ca-iban')" aria-label="Copier / Copy : l'IBAN Crédit Agricole">Copier / <span lang="en">Copy</span></button>
             </div>
 
             <div class="info-group">
                 <p>BIC</p>
                 <span class="data-text" id="ca-bic">AGRIFRPP871</span>
-                <button type="button" onclick="copyFrom('ca-bic')" aria-label="Copier le BIC Crédit Agricole">Copier</button>
+                <button type="button" onclick="copyFrom('ca-bic')" aria-label="Copier / Copy : le BIC Crédit Agricole">Copier / <span lang="en">Copy</span></button>
             </div>
         </div>
 
         <div class="bank-column">
-            <h4>Banque Populaire du Sud<span class="chf-only">CHF uniquement</span></h4>
+            <h4>Banque Populaire du Sud<span class="chf-only">CHF uniquement / <span lang="en">CHF only</span></span></h4>
 
             <div class="info-group">
-                <p>Banque</p>
+                <p>Banque / <span lang="en">Bank</span></p>
                 <span class="data-text" id="chf-banque">BPS PERPIGNAN ENTREPRISE</span>
-                <button type="button" onclick="copyFrom('chf-banque')" aria-label="Copier l'intitulé de la banque, compte en francs suisses">Copier</button>
+                <button type="button" onclick="copyFrom('chf-banque')" aria-label="Copier / Copy : l'intitulé de la banque, compte en francs suisses">Copier / <span lang="en">Copy</span></button>
             </div>
 
             <div class="info-group">
                 <p>IBAN</p>
                 <span class="data-text iban" id="chf-iban">FR76 1660 7000 2858 3494 4575 079</span>
-                <button type="button" onclick="copyFrom('chf-iban')" aria-label="Copier l'IBAN du compte en francs suisses (CHF uniquement)">Copier</button>
+                <button type="button" onclick="copyFrom('chf-iban')" aria-label="Copier / Copy : l'IBAN du compte en francs suisses (CHF uniquement)">Copier / <span lang="en">Copy</span></button>
             </div>
 
             <div class="info-group">
                 <p>BIC</p>
                 <span class="data-text" id="chf-bic">CCBPFRPPPPG</span>
-                <button type="button" onclick="copyFrom('chf-bic')" aria-label="Copier le BIC du compte en francs suisses">Copier</button>
+                <button type="button" onclick="copyFrom('chf-bic')" aria-label="Copier / Copy : le BIC du compte en francs suisses">Copier / <span lang="en">Copy</span></button>
             </div>
 
-            <p class="chf-note">Compte réservé aux paiements en francs suisses (CHF).<br>Swiss franc (CHF) payments only.</p>
+            <p class="chf-note">Compte réservé aux paiements en francs suisses (CHF).<br><span lang="en">For payments in Swiss francs (CHF) only.</span></p>
         </div>
     </div>
 </div>
@@ -348,7 +348,7 @@ function copyFrom(id) {
 
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text)
-            .then(function () { toast("Copié : " + text); })
+            .then(function () { toast("Copié / Copied: " + text); })
             .catch(function () { fallbackCopy(el); });
     } else {
         fallbackCopy(el);
@@ -361,7 +361,7 @@ function fallbackCopy(el) {
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
-    toast("Copie automatique indisponible — texte sélectionné");
+    toast("Copie automatique indisponible, texte sélectionné / Text selected, please copy it manually");
 }
 
 var toastTimer;
