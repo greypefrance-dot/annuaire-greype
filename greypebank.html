@@ -84,7 +84,7 @@ canvas {
     padding: 40px;
     border-radius: 20px;
     width: 90%;
-    max-width: 950px;
+    max-width: 1200px;
     text-align: center;
     border: 1px solid rgba(0, 0, 0, 0.05);
     box-shadow:
@@ -121,6 +121,23 @@ h3 {
     font-size: 1.2rem;
     margin-bottom: 20px;
     text-transform: uppercase;
+}
+/* Compte réservé aux francs suisses */
+.chf-only {
+    display: block;
+    width: fit-content;
+    margin: 8px auto 0;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: #BE1622;
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+.chf-note {
+    font-size: 0.85rem;
+    color: #BE1622;
+    font-weight: bold;
 }
 /* Blocs infos */
 .info-group {
@@ -186,7 +203,7 @@ button:focus-visible {
 /* -------------------------- */
 /* VERSION MOBILE             */
 /* -------------------------- */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
     .rib-container {
         width: 95%;
         max-width: 95%;
@@ -288,6 +305,30 @@ button:focus-visible {
                 <span class="data-text" id="ca-bic">AGRIFRPP871</span>
                 <button type="button" onclick="copyFrom('ca-bic')" aria-label="Copier le BIC Crédit Agricole">Copier</button>
             </div>
+        </div>
+
+        <div class="bank-column">
+            <h4>Banque Populaire du Sud<span class="chf-only">CHF uniquement</span></h4>
+
+            <div class="info-group">
+                <p>Banque</p>
+                <span class="data-text" id="chf-banque">BPS PERPIGNAN ENTREPRISE</span>
+                <button type="button" onclick="copyFrom('chf-banque')" aria-label="Copier l'intitulé de la banque, compte en francs suisses">Copier</button>
+            </div>
+
+            <div class="info-group">
+                <p>IBAN</p>
+                <span class="data-text iban" id="chf-iban">FR76 1660 7000 2858 3494 4575 079</span>
+                <button type="button" onclick="copyFrom('chf-iban')" aria-label="Copier l'IBAN du compte en francs suisses (CHF uniquement)">Copier</button>
+            </div>
+
+            <div class="info-group">
+                <p>BIC</p>
+                <span class="data-text" id="chf-bic">CCBPFRPPPPG</span>
+                <button type="button" onclick="copyFrom('chf-bic')" aria-label="Copier le BIC du compte en francs suisses">Copier</button>
+            </div>
+
+            <p class="chf-note">Compte réservé aux paiements en francs suisses (CHF).<br>Swiss franc (CHF) payments only.</p>
         </div>
     </div>
 </div>

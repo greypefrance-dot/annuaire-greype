@@ -113,7 +113,7 @@ mobile + fixe.
 
 ```
 index.html          annuaire (cartes générées entre les marqueurs TEAM:*)
-greypebank.html     coordonnées bancaires, 2 banques, noindex
+greypebank.html     coordonnées bancaires, 3 comptes (dont 1 en CHF uniquement), noindex
 404.html            page d'erreur GitHub Pages, volontairement sans ressource externe
 team.json           SOURCE DE VÉRITÉ de l'équipe
 build.py            génère les cartes de index.html + tout le dossier vcf/
