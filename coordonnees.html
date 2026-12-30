@@ -101,7 +101,7 @@ body {
   padding: 0 1.2rem;
   display: flex;
   gap: 0.3rem;
-  overflow-x: auto;
+  flex-wrap: wrap;
 }
 .onglet {
   border: none;
@@ -166,6 +166,9 @@ body {
   <button class="onglet" role="tab" data-lang="it" aria-selected="false">🇮🇹 Dati aziendali</button>
   <button class="onglet" role="tab" data-lang="nl" aria-selected="false">🇳🇱 Bedrijfsgegevens</button>
   <button class="onglet" role="tab" data-lang="pt" aria-selected="false">🇵🇹 Dados da empresa</button>
+  <button class="onglet" role="tab" data-lang="pl" aria-selected="false">🇵🇱 Dane firmy</button>
+  <button class="onglet" role="tab" data-lang="cs" aria-selected="false">🇨🇿 Firemní údaje</button>
+  <button class="onglet" role="tab" data-lang="sk" aria-selected="false">🇸🇰 Firemné údaje</button>
 </div>
 
 <div class="cadre">
@@ -187,7 +190,10 @@ var DOCS = {
   de: "10UhSrMPy9V330hdeN0WAe7od6CxBpE-E",
   it: "1jbTkYFfj1FLMvlVvF_yacMdsgc769Nl4",
   nl: "1opTUFsZaAcV2CBMXrt3TXHt1xoG3C5b6",
-  pt: "189cY5gmKm9KxubsTTA5ikiMYpYpA493y"
+  pt: "189cY5gmKm9KxubsTTA5ikiMYpYpA493y",
+  pl: "1wxNI7hStCTo8XgscHzlQPjbsaLs3oBuY",
+  cs: "17STov2e8GJoyB6HM_qc5-XNNPAL9DJg8",
+  sk: "1lfJ5EZu-Y1UPmeryhwtVr71p-bOSnuVQ"
 };
 
 /* Libellés traduits des boutons et du texte d'aide, selon l'onglet actif. */
@@ -205,7 +211,13 @@ var I18N = {
   nl: { print: "Afdrukken / PDF", full: "Volledig scherm",
         aide: "Het voorbeeld hierboven kan niet rechtstreeks worden afgedrukt. De knop <strong>Afdrukken / PDF</strong> opent een afdrukbare versie." },
   pt: { print: "Imprimir / PDF", full: "Ecrã inteiro",
-        aide: "A pré-visualização acima não pode ser impressa diretamente. O botão <strong>Imprimir / PDF</strong> abre uma versão para impressão." }
+        aide: "A pré-visualização acima não pode ser impressa diretamente. O botão <strong>Imprimir / PDF</strong> abre uma versão para impressão." },
+  pl: { print: "Drukuj / PDF", full: "Pełny ekran",
+        aide: "Powyższego podglądu nie można wydrukować bezpośrednio. Przycisk <strong>Drukuj / PDF</strong> otwiera wersję do druku." },
+  cs: { print: "Tisk / PDF", full: "Celá obrazovka",
+        aide: "Náhled výše nelze vytisknout přímo. Tlačítko <strong>Tisk / PDF</strong> otevře verzi pro tisk." },
+  sk: { print: "Tlač / PDF", full: "Celá obrazovka",
+        aide: "Náhľad vyššie nie je možné vytlačiť priamo. Tlačidlo <strong>Tlač / PDF</strong> otvorí verziu na tlač." }
 };
 
 var iframe = document.getElementById("doc");

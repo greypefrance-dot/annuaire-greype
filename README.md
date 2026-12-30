@@ -261,17 +261,17 @@ Ces points se testent uniquement sur le site publié, depuis un vrai téléphone
 
 ## coordonnees.html — surcouche des fiches société Google Docs
 
-Enrobe le /preview des sept Google Docs (FR/EN/ES/DE/IT/NL/PT) dans une page maîtrisée,
+Enrobe le /preview des dix Google Docs (FR/EN/ES/DE/IT/NL/PT/PL/CS/SK) dans une page maîtrisée,
 avec un bouton d'impression explicite. Existe parce que le mode /preview masque
 la barre d'outils Google, donc le bouton imprimer natif.
 
-- Les IDs des sept docs sont dans l'objet DOCS en haut du <script>. Seul
+- Les IDs des dix docs sont dans l'objet DOCS en haut du <script>. Seul
   endroit à modifier pour changer un document. Les liens Google d'origine ne
   sont pas remplacés, juste ré-employés.
 - Le bouton « Imprimer / PDF » ouvre export?format=pdf : il NE PEUT PAS piloter
   l'iframe (cross-origin), il ouvre donc la version PDF. Seule voie possible.
-- Langue via ?lang=fr|en|es|de|it|nl|pt, sinon langue du navigateur, sinon fr.
+- Langue via ?lang=fr|en|es|de|it|nl|pt|pl|cs|sk, sinon langue du navigateur, sinon fr.
 - noindex : la fiche contient des données d'entreprise.
 
-Les sept docs doivent être traduits DANS Google (le bouton ne traduit que
+Les dix docs doivent être traduits DANS Google (le bouton ne traduit que
 l'interface autour, pas le contenu du document).
